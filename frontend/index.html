@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FM27 Intelligence & Tactical Scout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TERMIUS-STYLE LEFT SIDEBAR -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 6.5v5.5c0 5.25 3.8 10.1 9 11.5 5.2-1.4 9-6.25 9-11.5V6.5L12 2z" />
+            <circle cx="12" cy="11.5" r="3" />
+          </svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <h1>FM Intelligence</h1>
+          <small>FM27 Tactical Vault</small>
+        </div>
+      </div>
+
+      <div class="sidebar-section-lbl" data-i18n="secWorkspace">Рабочая область</div>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="tactic">
+          <span class="tab-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+          <span class="tab-lbl" data-i18n="navTactic">Тактика и навыки</span>
+        </button>
+        <button class="tab-btn" data-tab="squad">
+          <span class="tab-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="tab-lbl" data-i18n="navSquad">Состав (Best XI)</span>
+        </button>
+        <button class="tab-btn" data-tab="scout">
+          <span class="tab-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+          <span class="tab-lbl" data-i18n="navScout">Скаутинг и трансферы</span>
+        </button>
+
+        <div class="sidebar-section-lbl" style="margin-top:12px;" data-i18n="secTools">Инструменты</div>
+        <button class="tab-btn" data-tab="roles">
+          <span class="tab-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span>
+          <span class="tab-lbl" data-i18n="navRoles">Role Explorer</span>
+        </button>
+        <button class="tab-btn" data-tab="shortlist">
+          <span class="tab-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          <span class="tab-lbl" data-i18n="navShortlist">Shortlist</span>
+          <span id="shortlistCountBadge" class="sidebar-badge">0</span>
+        </button>
+        <button class="tab-btn" data-tab="jobs">
+          <span class="tab-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+          <span class="tab-lbl" data-i18n="navJobs">Идеи для сейва</span>
+          <span id="jobsVacantBadge" class="sidebar-badge sidebar-badge-green hidden">0</span>
+        </button>
+        <button class="tab-btn" data-tab="help">
+          <span class="tab-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+          <span class="tab-lbl" data-i18n="navHelp">Справка и веса</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status-dot"></div>
+        <span data-i18n="sidebarFooter">Локальный сейв · FM27</span>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE COLUMN -->
+    <div class="app-workspace">
+      <header class="topbar">
+        <div class="save-controls">
+          <select id="saveSelect" style="min-width: 210px;"></select>
+          <button id="btnLoadSave" class="btn btn-primary" data-i18n="btnLoadSave">Загрузить сейв</button>
+          <select id="modelSelect" title="Модель весов характеристик FM27">
+            <option value="hybrid" data-i18n="modelHybrid">Веса: Гибрид (Trinity + harvestgreen22)</option>
+            <option value="dwrs" data-i18n="modelDwrs">Веса: DWRS FM27 (ElectroHugin: 67% мета + 33% роль)</option>
+            <option value="harvestgreen" data-i18n="modelHarvest">Веса: harvestgreen22 #78219 (Универсал.)</option>
+          </select>
+        </div>
+        <div class="topbar-right">
+          <label class="toggle-label" title="Мгновенно показать или скрыть CA/PA, рейтинг EA FC (OVR/POT) и скрытые атрибуты игроков">
+            <input type="checkbox" id="chkHidden" />
+            <span data-i18n="chkHidden">CA/PA и скрытые</span>
+          </label>
+          <div class="lang-switch" id="langSwitch" title="Switch language / Переключить язык">
+            <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="subbar">
+        <div class="club-info" id="clubInfoBar">
+          <span class="club-pill" data-i18n="saveNotLoaded">Сейв не загружен</span>
+        </div>
+        <div class="club-info" id="activeTacticStatus"></div>
+      </div>
+
+      <main class="main">
+    <div id="statusBanner" class="notice hidden"></div>
+
+    <!-- TAB 1: TACTIC & KEY SKILLS -->
+    <section id="tab-tactic" class="tab-panel active">
+      <div class="tactic-grid-4">
+        <div class="panel tactic-panel-pitch">
+          <div class="panel-header" style="margin-bottom:8px;">
+            <h2 class="panel-title" data-i18n="tab1PitchTitle">Схема и старт сейва</h2>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <button id="btnPhaseComb" class="btn btn-sm btn-primary" data-i18n="phaseHybrid">Гибрид</button>
+              <button id="btnPhaseIP" class="btn btn-sm" data-i18n="phaseIP">С мячом</button>
+              <button id="btnPhaseOOP" class="btn btn-sm" data-i18n="phaseOOP">Без мяча</button>
+            </div>
+          </div>
+
+          <!-- Compact Tactic Dropdown under "Схема и старт сейва" (shows live starting XI from save) -->
+          <div class="tactic-switcher">
+            <div style="display:flex; gap:6px; align-items:center; min-width:0;">
+              <select id="tacticSelect" style="flex:1; min-width:0; width:100%; font-size:12.5px;"></select>
+              <button id="btnEditTactic" class="btn btn-sm" style="flex-shrink:0;" data-i18n="btnEditor">Редактор</button>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+              <span id="formationBadge" style="font-size:11.5px;" class="muted"></span>
+              <span id="tab1LineupSummary" class="club-pill" style="font-size:11.5px;" data-i18n="tab1LivePill">Актуальный старт сейва</span>
+            </div>
+          </div>
+
+          <div class="pitch-wrap" id="pitchWrap">
+            <svg class="pitch-lines" id="pitchSvg" viewBox="0 0 300 400" preserveAspectRatio="none">
+              <defs>
+                <marker id="arrowHead1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                  <path d="M0,0 L6,3 L0,6 Z" fill="rgba(251,191,36,0.9)" />
+                </marker>
+              </defs>
+              <line x1="0" y1="200" x2="300" y2="200" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <circle cx="150" cy="200" r="36" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <rect x="65" y="0" width="170" height="58" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <rect x="65" y="342" width="170" height="58" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <g id="pitchArrows"></g>
+            </svg>
+            <div id="pitchNodes"></div>
+          </div>
+          <div class="muted" style="font-size:11.5px; margin-top:auto; padding-top:8px;" data-i18n-html="tab1PitchNote">
+            Чтобы добавить новую <code>.fmf</code>-тактику - активируй её в FM27, сделай Quick Save и нажми «Загрузить сейв».
+          </div>
+        </div>
+
+        <div class="panel tactic-panel-slot" id="selectedSlotPanel">
+          <div class="panel-header">
+            <h2 class="panel-title" id="slotDetailTitle" data-i18n="slotSelectPrompt">Выберите позицию на поле</h2>
+            <button id="btnSlotScoutJump" class="btn btn-sm btn-green" data-i18n="btnFindUpgrade">Найти усиление →</button>
+          </div>
+          <div id="slotDetailBody"></div>
+        </div>
+
+        <div class="panel" id="tacticStylePanel">
+          <div class="panel-header" style="margin-bottom:8px;">
+            <h2 class="panel-title" data-i18n="tacticStyleTitle">Стиль тактики и взаимодействие линий</h2>
+            <span id="tacticStyleFormBadge" class="club-pill" style="font-size:11.5px;"></span>
+          </div>
+          <div id="tacticStyleBody"></div>
+        </div>
+
+        <div class="panel" id="teamSkillsPanel">
+          <div class="panel-header">
+            <h2 class="panel-title" data-i18n="teamKeySkillsTitle">Ключевые навыки всей тактики (GD / сезон за +1)</h2>
+          </div>
+          <div id="teamKeySkills" class="attr-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SQUAD ANALYSIS -->
+    <section id="tab-squad" class="tab-panel">
+      <div class="kpi-grid" id="squadKpis"></div>
+
+      <div class="grid-2 squad-top-grid" style="margin-bottom:16px;">
+        <div class="panel squad-top-panel">
+          <div class="panel-header" style="margin-bottom:8px;">
+            <h2 class="panel-title" data-i18n="tab2PitchTitle">Best XI на поле</h2>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <button id="btnSquadPhaseComb" class="btn btn-sm btn-primary" data-i18n="phaseHybrid">Гибрид</button>
+              <button id="btnSquadPhaseIP" class="btn btn-sm" data-i18n="phaseIP">С мячом</button>
+              <button id="btnSquadPhaseOOP" class="btn btn-sm" data-i18n="phaseOOP">Без мяча</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px; align-items:center; justify-content:space-between;">
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button id="btnSquadModeStrict" class="btn btn-sm btn-primary" data-i18n="modeStrict">Текущие позиции</button>
+              <button id="btnSquadModeRetrain" class="btn btn-sm" data-i18n="modeRetrain">С переучиванием 🎓</button>
+              <button id="btnSquadModeCur" class="btn btn-sm" data-i18n="modeCurrent">Старт сейва</button>
+            </div>
+            <button id="btnResetSquadSwaps" class="btn btn-sm hidden" data-i18n="btnResetSwaps">↺ Сбросить</button>
+          </div>
+          <div id="squadLineupBar" class="squad-lineup-bar"></div>
+
+          <div class="pitch-wrap" id="squadPitchWrap">
+            <svg class="pitch-lines" id="squadPitchSvg" viewBox="0 0 300 400" preserveAspectRatio="none">
+              <defs>
+                <marker id="arrowHead2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                  <path d="M0,0 L6,3 L0,6 Z" fill="rgba(251,191,36,0.9)" />
+                </marker>
+              </defs>
+              <line x1="0" y1="200" x2="300" y2="200" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <circle cx="150" cy="200" r="36" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <rect x="65" y="0" width="170" height="58" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <rect x="65" y="342" width="170" height="58" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <g id="squadPitchArrows"></g>
+            </svg>
+            <div id="squadPitchNodes"></div>
+            <div id="pitchSwapPopover" class="pitch-swap-popover hidden" onclick="event.stopPropagation()"></div>
+          </div>
+
+          <div id="retrainNotesBox" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="panel squad-top-panel">
+          <div class="panel-header">
+            <h2 class="panel-title" data-i18n="tab2PrioTitle">Приоритеты усиления (текущие позиции)</h2>
+            <label class="toggle-label">
+              <input type="checkbox" id="chkIncludeYouth" />
+              <span data-i18n="chkIncludeYouth">Включить резерв / U20</span>
+            </label>
+          </div>
+          <div id="leagueComplianceSquad" style="margin-bottom:10px;"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thPos">Позиция</th>
+                  <th data-i18n="thRole">Роль</th>
+                  <th data-i18n="thStarter">Основной игрок</th>
+                  <th data-i18n="thAge">Возраст</th>
+                  <th data-i18n="thFam">Знакомость</th>
+                  <th data-i18n="thCrit">Критерии</th>
+                  <th data-i18n="thRating">Рейтинг</th>
+                  <th data-i18n="thContrib">Вклад</th>
+                  <th data-i18n="thBackup">Запасной</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="priorityTableBody"></tbody>
+            </table>
+          </div>
+          <div id="squadHealthSummary" class="squad-health-summary"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" data-i18n="tab2MatrixTitle">Весь состав клуба под выбранную тактику</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thPlayer">Игрок</th>
+                <th>ID</th>
+                <th data-i18n="thAge">Возраст</th>
+                <th data-i18n="thPositions">Позиции</th>
+                <th data-i18n="thBestPos">Лучшая позиция</th>
+                <th data-i18n="thRating">Рейтинг</th>
+                <th data-i18n="thContrib">Вклад</th>
+                <th data-i18n="thPaceFull">Скорость</th>
+                <th data-i18n="thAccFull">Ускорение</th>
+                <th data-i18n="thStaFull">Вынослив.</th>
+                <th data-i18n="thJumpFull">Прыжок</th>
+                <th data-i18n="thAntFull">Интуиция</th>
+                <th class="col-hidden">CA / PA</th>
+                <th data-i18n="thPrice">Цена</th>
+                <th data-i18n="thWage">Зарплата</th>
+                <th data-i18n="thContract">Контракт</th>
+              </tr>
+            </thead>
+            <tbody id="squadMatrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SCOUTING & TRANSFER RECOMMENDATIONS -->
+    <section id="tab-scout" class="tab-panel">
+      <div class="scout-top-grid">
+        <div class="panel scout-top-panel">
+          <div class="panel-header" style="margin-bottom:8px;">
+            <h2 class="panel-title" data-i18n="tab3PitchTitle">Выбор позиции и роли</h2>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <button id="btnScoutPhaseComb" class="btn btn-sm btn-primary" data-i18n="phaseHybrid">Гибрид</button>
+              <button id="btnScoutPhaseIP" class="btn btn-sm" data-i18n="phaseIP">С мячом</button>
+              <button id="btnScoutPhaseOOP" class="btn btn-sm" data-i18n="phaseOOP">Без мяча</button>
+            </div>
+          </div>
+
+          <div class="pitch-wrap scout-pitch-wrap" id="scoutPitchWrap">
+            <svg class="pitch-lines" id="scoutPitchSvg" viewBox="0 0 300 400" preserveAspectRatio="none">
+              <defs>
+                <marker id="arrowHeadScout" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                  <path d="M0,0 L6,3 L0,6 Z" fill="rgba(251,191,36,0.9)" />
+                </marker>
+              </defs>
+              <line x1="0" y1="200" x2="300" y2="200" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <circle cx="150" cy="200" r="36" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <rect x="65" y="0" width="170" height="58" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <rect x="65" y="342" width="170" height="58" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <g id="scoutPitchArrows"></g>
+            </svg>
+            <div id="scoutPitchNodes"></div>
+          </div>
+          <div class="muted" style="font-size:11px; margin-top:6px;" data-i18n="tab3PitchHint">
+            Нажмите на позицию на поле, чтобы подобрать кандидатов на эту роль. 🔥 - самые проблемные зоны.
+          </div>
+        </div>
+
+        <div class="panel scout-top-panel">
+          <div class="filter-grid">
+            <div class="field">
+              <label data-i18n="lblSearchName">Поиск (имя / клуб / ID)</label>
+              <input type="text" id="fQuery" data-i18n-ph="phSearchName" placeholder="Напр. Kofie или ID..." />
+            </div>
+            <div class="field">
+              <label data-i18n="lblMaxPrice">Макс. цена (млн)</label>
+              <div style="display:flex; gap:4px;">
+                <input type="number" id="fMaxPrice" step="0.5" min="0" data-i18n-ph="phAny" placeholder="Любая" style="width:100%;" />
+                <button id="btnBudgetFill" class="btn btn-sm" data-i18n="btnBudgetShort">Бюдж.</button>
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="lblMaxWage">Макс. З/П в нед. (тыс.)</label>
+              <div style="display:flex; gap:4px;">
+                <input type="number" id="fMaxWage" step="5" min="0" data-i18n-ph="phAny" placeholder="Любая" style="width:100%;" />
+                <button id="btnWageFill" class="btn btn-sm" data-i18n="btnWageShort">Фонд</button>
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="lblAgeRange">Возраст (от - до)</label>
+              <div style="display:flex; gap:4px;">
+                <input type="number" id="fMinAge" min="15" max="45" placeholder="15" style="width:50%;" />
+                <input type="number" id="fMaxAge" min="15" max="45" placeholder="30" value="30" style="width:50%;" />
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="lblMinPaceJmp">Мин. Скор / Прыж</label>
+              <div style="display:flex; gap:4px;">
+                <input type="number" id="fMinPace" min="1" max="20" data-i18n-ph="phPaceShort" placeholder="Скор" style="width:50%;" />
+                <input type="number" id="fMinJmp" min="1" max="20" data-i18n-ph="phJumpShort" placeholder="Прыж" style="width:50%;" />
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="lblContract">Контракт</label>
+              <select id="fContract">
+                <option value="" data-i18n="optAny">Любой</option>
+                <option value="free" data-i18n="optContractFree">Свободные агенты</option>
+                <option value="6" data-i18n="optContract6">Истекает ≤ 6 мес.</option>
+                <option value="12" data-i18n="optContract12">Истекает ≤ 12 мес.</option>
+              </select>
+            </div>
+            <div class="field">
+              <label data-i18n="lblSort">Сортировка</label>
+              <select id="fSort">
+                <option value="composite" data-i18n="optSortComposite">Итоговый Transfer Score</option>
+                <option value="gd" data-i18n="optSortUpgrade">Макс. усиление (+GD)</option>
+                <option value="value" data-i18n="optSortValue">Цена / Качество (Moneyball)</option>
+                <option value="potential" data-i18n="optSortPotential">Потенциал / Молодые</option>
+                <option value="raw" data-i18n="optSortRaw">Чистые статы (без поз.)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-checks">
+            <label class="toggle-label"><input type="checkbox" id="fRespectLeague" checked /> <span data-i18n="chkLeagueRules">Соблюдать правила лиги</span></label>
+            <label class="toggle-label"><input type="checkbox" id="fFreeTransfer" /> <span data-i18n="chkFreeOnly">Бесплатный трансфер</span></label>
+            <label class="toggle-label"><input type="checkbox" id="fOnlyHG" /> <span data-i18n="chkHgOnly">Только воспитанники (HGN/HGC)</span></label>
+            <label class="toggle-label"><input type="checkbox" id="fOnlyUpgrades" /> <span data-i18n="chkUpgradesOnly">Только усиления (+GD &gt; 0)</span></label>
+            <label class="toggle-label"><input type="checkbox" id="fRealistic" /> <span data-i18n="chkRealistic">Реалистичный интерес</span></label>
+            <label class="toggle-label"><input type="checkbox" id="fAffordable" /> <span data-i18n="chkAffordable">В бюджете (цена + З/П)</span></label>
+            <label class="toggle-label"><input type="checkbox" id="fStrictThresholds" /> <span data-i18n="chkStrictCrit">Только подходящие по критериям роли</span></label>
+            <label class="toggle-label"><input type="checkbox" id="fRetrain" /> <span data-i18n="chkRetrain">Переучивание</span></label>
+            <label class="toggle-label"><input type="checkbox" id="fNoLoan" checked /> <span data-i18n="chkNoLoan">Без аренды и догов. переходов</span></label>
+            <label class="toggle-label" style="border-color: rgba(245, 158, 11, 0.45);">
+              <input type="checkbox" id="fShowHidden" />
+              <span data-i18n="chkShowHiddenScout">Показать CA/PA и скрытые атрибуты</span>
+            </label>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+            <button id="btnRunScout" class="btn btn-primary" data-i18n="btnRunScout">Подобрать игроков</button>
+            <button id="btnCompareSelected" class="btn btn-green hidden" data-i18n="btnCompareSel">Сравнить выбранных (0)</button>
+            <button id="btnExportScoutCsv" class="btn" data-i18n="btnExportCsv">Экспорт CSV</button>
+            <span id="scoutStats" class="muted" style="font-size:12px;"></span>
+          </div>
+
+          <div id="benchmarkBox" class="benchmark-box" style="margin-bottom:10px;"></div>
+          <div id="scoutRoleSummaryBox" class="scout-role-summary"></div>
+        </div>
+      </div>
+
+      <div class="job-subtabs scout-subtabs" id="scoutSubtabs">
+        <button class="job-subtab-btn active" data-smode="all">
+          <span class="ui-ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+          <span data-i18n="scoutSubAll">Все варианты по позиции</span>
+          <span class="job-subtab-cnt" id="scoutSubAllCnt">0</span>
+        </button>
+        <button class="job-subtab-btn" data-smode="recs">
+          <span class="ui-ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+          <span data-i18n="scoutSubRecs">Топ усиления</span>
+        </button>
+      </div>
+
+      <div id="scoutSubAllPane">
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="scout-table">
+              <thead id="scoutTableHead"></thead>
+              <tbody id="scoutTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="scoutSubRecsPane" class="hidden">
+        <div class="panel" style="margin-bottom:16px;">
+          <div class="panel-header">
+            <h2 class="panel-title" id="recsSectionTitle" data-i18n="tab4Title">Прямые рекомендации по выбранной позиции</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <label class="muted" style="font-size:12px;"><span data-i18n="lblPerSlot">Игроков:</span>
+                <select id="recPerSlot">
+                  <option value="5">5</option>
+                  <option value="7" selected>7</option>
+                  <option value="10">10</option>
+                  <option value="12">12</option>
+                </select>
+              </label>
+              <label class="muted" style="font-size:12px;"><span data-i18n="lblMaxAgeRec">Макс. возр.:</span>
+                <input type="number" id="recMaxAge" value="28" min="18" max="38" style="width:62px;" />
+              </label>
+              <label class="toggle-label"><input type="checkbox" id="recRespectLeague" checked /> <span data-i18n="chkRecLeague">Правила лиги</span></label>
+              <label class="toggle-label"><input type="checkbox" id="recRealistic" checked /> <span data-i18n="chkRecReal">Реалистичные</span></label>
+              <label class="toggle-label"><input type="checkbox" id="recRetrain" /> <span data-i18n="chkRecRetrain">Переучивание</span></label>
+              <button id="btnRunPriorityRecs" class="btn btn-primary" data-i18n="btnRunRecs">Обновить рекомендации</button>
+            </div>
+          </div>
+          <div id="recLeagueBanner" class="notice" style="margin-bottom:10px;"></div>
+          <div id="windowPlanBox"></div>
+        </div>
+
+        <div id="recGroupsContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ROLE EXPLORER -->
+    <section id="tab-roles" class="tab-panel">
+      <div class="role-grid">
+        <div class="panel">
+          <div class="panel-header" style="margin-bottom:8px;">
+            <h2 class="panel-title"><span data-i18n="tab5Catalog">Каталог ролей</span> (<span id="reRoleCount">34</span>)</h2>
+            <button id="btnNewRole" class="btn btn-sm btn-primary" data-i18n="btnNewRole">+ Новый</button>
+          </div>
+          <label class="toggle-label" style="margin-bottom:8px; width:100%; justify-content:flex-start;">
+            <input type="checkbox" id="chkRolesInTactic" checked />
+            <span data-i18n="chkRolesInTactic">Только роли текущей тактики</span>
+          </label>
+          <div id="reCatFilters" style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:10px;">
+            <button class="btn btn-sm btn-primary" data-rcat="ALL" data-i18n="catAll">Все</button>
+            <button class="btn btn-sm" data-rcat="GK" data-i18n="catGK">ВР</button>
+            <button class="btn btn-sm" data-rcat="DEF" data-i18n="catDEF">ЦЗ</button>
+            <button class="btn btn-sm" data-rcat="WIDE" data-i18n="catWIDE">Фланг</button>
+            <button class="btn btn-sm" data-rcat="MID" data-i18n="catMID">Центр</button>
+            <button class="btn btn-sm" data-rcat="ATT" data-i18n="catATT">Атака</button>
+          </div>
+          <div id="roleExplorerList" class="role-list" style="max-height:660px; overflow-y:auto; padding-right:4px;"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title" id="reTitle" data-i18n="reTitle">Редактор профиля роли</h2>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="btnSaveRole" class="btn btn-sm btn-primary" data-i18n="btnSaveRole">Сохранить профиль</button>
+              <button id="btnDeleteRole" class="btn btn-sm hidden" data-i18n="btnDeleteRole">Сбросить / Удалить</button>
+              <button id="btnExportFilterCard" class="btn btn-sm btn-green" data-i18n="btnExportFilter">Экспорт фильтра FM27</button>
+            </div>
+          </div>
+
+          <div class="filter-grid" style="grid-template-columns: 160px 1fr 140px;">
+            <div class="field">
+              <label data-i18n="lblRoleCode">Код роли (ключ)</label>
+              <input type="text" id="reKey" placeholder="MY_OCB" />
+            </div>
+            <div class="field">
+              <label data-i18n="lblRoleName">Название роли</label>
+              <input type="text" id="reNameRu" />
+            </div>
+            <div class="field">
+              <label data-i18n="lblRoleCat">Категория</label>
+              <select id="reCategory">
+                <option value="DEF" data-i18n="catDefFull">ЦЗ (Защита)</option>
+                <option value="WIDE" data-i18n="catWIDE">Фланг</option>
+                <option value="MID" data-i18n="catMID">Центр</option>
+                <option value="ATT" data-i18n="catATT">Атака</option>
+                <option value="GK" data-i18n="catGkFull">ВР (Вратарь)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:10px;">
+            <label data-i18n="lblRoleDesc">Краткая суть (акцент по движку FM27)</label>
+            <input type="text" id="reDesc" />
+          </div>
+
+          <div class="notice" id="reRoleGuideBox" style="margin-bottom:12px;">
+            <div style="margin-bottom:8px;">
+              <strong data-i18n="lblHowPlays">Как действует на поле:</strong>
+              <div id="reHowPlaysView" style="margin-top:3px; color:#e2e8f0;"></div>
+            </div>
+            <div>
+              <strong data-i18n="lblExamples">Примеры из реального футбола:</strong>
+              <div id="reExamplesView" style="margin-top:5px; display:flex; gap:6px; flex-wrap:wrap;"></div>
+            </div>
+          </div>
+
+          <div class="filter-grid" style="grid-template-columns: 1fr 1fr 1fr; margin-bottom:14px;">
+            <div class="field">
+              <label data-i18n="lblHowPlaysInput">Как действует на поле</label>
+              <input type="text" id="reHowPlays" data-i18n-ph="phHowPlays" placeholder="Поведение с мячом и без мяча..." />
+            </div>
+            <div class="field">
+              <label data-i18n="lblExamplesInput">Актуальные игроки (через запятую)</label>
+              <input type="text" id="reExamples" data-i18n-ph="phExamples" placeholder="Напр.: Родри, Витинья" />
+            </div>
+            <div class="field">
+              <label data-i18n="lblLegendsInput">Легенды футбола (через запятую)</label>
+              <input type="text" id="reLegends" data-i18n-ph="phLegends" placeholder="Напр.: Андреа Пирло, Хаби Алонсо" />
+            </div>
+          </div>
+
+          <div class="compare-grid">
+            <div>
+              <div class="panel-header" style="margin-bottom:6px;">
+                <h3 style="margin:0; font-size:13.5px;" data-i18n="reWeightsTitle">Веса характеристик (GD / сезон за +1)</h3>
+                <div style="display:flex; gap:4px;">
+                  <select id="reAddWeightAttr" style="max-width:150px;"></select>
+                  <button id="btnAddWeight" class="btn btn-sm">+</button>
+                </div>
+              </div>
+              <div class="table-wrap" style="max-height:360px; overflow-y:auto;">
+                <table>
+                  <thead><tr><th data-i18n="thAttr">Атрибут</th><th data-i18n="thWeight">Вес</th><th></th></tr></thead>
+                  <tbody id="reWeightsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <div class="panel-header" style="margin-bottom:6px;">
+                <h3 style="margin:0; font-size:13.5px;" data-i18n="reThrTitle">Обязательные критерии роли (мин / макс)</h3>
+                <div style="display:flex; gap:4px;">
+                  <select id="reAddThrAttr" style="max-width:130px;"></select>
+                  <select id="reAddThrOp"><option value="min" data-i18n="optMin">≥ Мин</option><option value="max" data-i18n="optMax">≤ Макс</option></select>
+                  <button id="btnAddThr" class="btn btn-sm">+</button>
+                </div>
+              </div>
+              <div class="table-wrap" style="max-height:360px; overflow-y:auto;">
+                <table>
+                  <thead><tr><th data-i18n="thAttr">Атрибут</th><th data-i18n="thCond">Условие</th><th data-i18n="thVal">Знач.</th><th></th></tr></thead>
+                  <tbody id="reThresholdsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="filterCardBox" class="hidden" style="margin-top:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:13px;" data-i18n="lblFilterCardTitle">Карточка поискового фильтра для FM27</strong>
+              <div style="display:flex; gap:6px;">
+                <button id="btnCopyFilterText" class="btn btn-sm" data-i18n="btnCopyFilter">Копировать текст</button>
+                <button id="btnDownloadFilterJson" class="btn btn-sm" data-i18n="btnDownloadJson">Скачать JSON</button>
+              </div>
+            </div>
+            <pre id="filterCardPre" class="filter-card-pre"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SHORTLIST -->
+    <section id="tab-shortlist" class="tab-panel">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" data-i18n="tab6Title">Shortlist (синхронизация с сейвом по Unique ID)</h2>
+          <div style="display:flex; gap:8px;">
+            <button id="btnRefreshShortlist" class="btn btn-sm" data-i18n="btnRefreshShortlist">Обновить из сейва</button>
+            <button id="btnExportShortlistCsv" class="btn btn-sm btn-green" data-i18n="btnExportShortlistCsv">Скачать CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thPlayer">Игрок</th>
+                <th>Unique ID</th>
+                <th data-i18n="thClub">Клуб</th>
+                <th data-i18n="thAgeShort">Возр.</th>
+                <th data-i18n="thTargetRole">Целевая роль</th>
+                <th>Transfer Score</th>
+                <th data-i18n="thRating">Рейтинг</th>
+                <th data-i18n="thLeague">Лига</th>
+                <th data-i18n="thInterest">Интерес</th>
+                <th data-i18n="thAvail">Доступность</th>
+                <th data-i18n="thPrice">Цена</th>
+                <th data-i18n="thWage">З/П</th>
+                <th data-i18n="thContract">Контракт</th>
+                <th data-i18n="thNote">Заметка</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="shortlistTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: SAVE IDEAS & MANAGER CHALLENGES -->
+    <section id="tab-jobs" class="tab-panel">
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="panel-header" style="margin-bottom:10px;">
+          <div>
+            <h2 class="panel-title" data-i18n="tab7Title">Идеи для сейва - интересные вызовы из текущей карьеры</h2>
+            <div id="jobMarketSubtitle" class="muted" style="font-size:12px; margin-top:2px;" data-i18n="tab7SubDefault">
+              Автоматический отбор самых ярких сценариев для смены клуба на текущую дату сейва (без проходных вакансий).
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button id="btnRefreshJobs" class="btn btn-sm btn-primary" data-i18n="btnRefreshJobs">Обновить из сейва</button>
+          </div>
+        </div>
+
+        <div class="job-subtabs" id="jobModeBtns">
+          <button class="job-subtab-btn active" data-jmode="vacant">
+            <span class="ui-ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+            <span data-i18n="subtabVacant">Свободные вакансии</span> <span class="job-subtab-cnt" id="jmCntVacant">0</span>
+          </button>
+          <button class="job-subtab-btn" data-jmode="hotseat">
+            <span class="ui-ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <span data-i18n="subtabHotseat">Под угрозой увольнения</span> <span class="job-subtab-cnt" id="jmCntHot">0</span>
+          </button>
+        </div>
+
+        <div class="job-toolbar">
+          <div class="job-arch-pills" id="jobArchPills" style="margin:0;">
+            <button class="btn btn-sm btn-primary" data-jarch="ALL" data-i18n="archAll">Все концепции</button>
+            <button class="btn btn-sm" data-jarch="fallen_giant">
+              <span class="ui-ic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
+              <span data-i18n="archFallen">Крах гранда</span>
+            </button>
+            <button class="btn btn-sm" data-jarch="crisis_debt">
+              <span class="ui-ic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg></span>
+              <span data-i18n="archDebt">Долговая яма</span>
+            </button>
+            <button class="btn btn-sm" data-jarch="relegation_rescue">
+              <span class="ui-ic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+              <span data-i18n="archRel">Выживание</span>
+            </button>
+            <button class="btn btn-sm" data-jarch="sleeping_giant">
+              <span class="ui-ic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+              <span data-i18n="archGlory">Былое величие</span>
+            </button>
+            <button class="btn btn-sm" data-jarch="youth_project">
+              <span class="ui-ic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></span>
+              <span data-i18n="archYouth">Молодёжный проект</span>
+            </button>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="jobSearch" data-i18n-ph="phJobSearch" placeholder="Поиск клуба или страны..." style="width:190px;" />
+            <select id="jobCountryFilter" style="min-width:140px;">
+              <option value="ALL" data-i18n="optAllCountries">Все страны</option>
+            </select>
+            <select id="jobSortSelect">
+              <option value="story" data-i18n="optSortStory">По интересности сюжета</option>
+              <option value="rep" data-i18n="optSortRep">По репутации клуба</option>
+              <option value="debt" data-i18n="optSortDebt">По глубине долгов</option>
+              <option value="recent" data-i18n="optSortRecent">По свежести вакансии</option>
+              <option value="difficulty" data-i18n="optSortDiff">По сложности вызова</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="jobSpotlightsWrap" class="panel hidden" style="margin-bottom:16px;">
+        <div class="panel-header" style="margin-bottom:10px;">
+          <h3 class="panel-title" id="jobSpotlightsTitle" style="font-size:14px;" data-i18n="spotTitleVacant">Авто-подборка: лучшие свободные вакансии прямо сейчас</h3>
+          <span class="muted" style="font-size:11.5px;" data-i18n="spotAutoHint">Генерируется автоматически при каждом обновлении сейва</span>
+        </div>
+        <div id="jobSpotlightsRow" class="job-spotlights-grid"></div>
+      </div>
+
+      <div id="jobMarketGrid" class="job-grid"></div>
+    </section>
+
+    <!-- TAB 8: HELP & WEIGHTS GUIDE -->
+    <section id="tab-help" class="tab-panel">
+      <div id="helpContent"></div>
+    </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: FM27 PLAYER PROFILE & COMPETITOR COMPARISON -->
+  <div id="compareModal" class="modal-backdrop">
+    <div class="modal modal-xl">
+      <div class="modal-header" style="flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <h3 style="margin:0;" id="compareTitle" data-i18n="modalTitleProfile">Карточка игрока</h3>
+          <div class="modal-tabs" id="playerModalTabs">
+            <button id="btnModalTabProfile" class="modal-tab-btn active" data-i18n="modalTabProfile">Карточка игрока</button>
+            <button id="btnModalTabCompare" class="modal-tab-btn" data-i18n="modalTabCompare">Сравнение с конкурентами</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <label class="toggle-label" style="font-size:12px; padding:3px 8px; border-color: rgba(245, 158, 11, 0.45);">
+            <input type="checkbox" id="chkModalHidden" />
+            <span data-i18n="chkModalHidden">OVR / CA / скрытые</span>
+          </label>
+          <button class="btn btn-sm btn-primary hidden" id="btnModalFindReplacement" data-i18n="btnModalFindRep">Найти замену →</button>
+          <button class="btn btn-sm btn-green hidden" id="btnModalShortlist" data-i18n="btnModalShortlistAdd">☆ Добавить в Shortlist</button>
+          <span id="modalRoleBadge" class="club-pill"></span>
+          <button class="btn btn-sm" id="btnCloseCompare">✕</button>
+        </div>
+      </div>
+      <div id="compareBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: TACTIC EDITOR -->
+  <div id="editorModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="margin:0;" data-i18n="editorTitle">Редактор ролей тактики</h3>
+        <button class="btn btn-sm" id="btnCloseEditor">✕</button>
+      </div>
+      <div style="display:flex; gap:8px; margin-bottom:12px; align-items:center;">
+        <label class="muted" data-i18n="lblTacticName">Название:</label>
+        <input type="text" id="editTacticName" style="flex:1;" />
+        <button id="btnApplyEditor" class="btn btn-primary" data-i18n="btnApplyEditor">Применить и сохранить</button>
+      </div>
+      <div class="table-wrap">
+        <table class="editor-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th data-i18n="phaseIP">С мячом</th>
+              <th data-i18n="thSide">Сторона</th>
+              <th data-i18n="phaseOOP">Без мяча</th>
+              <th data-i18n="thRole">Роль</th>
+            </tr>
+          </thead>
+          <tbody id="editorRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/i18n.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

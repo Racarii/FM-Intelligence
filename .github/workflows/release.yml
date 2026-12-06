@@ -1,0 +1,65 @@
+name: Build & Release Windows Installer
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+
+      - name: Install build & runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-build.txt
+
+      - name: Read version metadata
+        id: ver
+        shell: pwsh
+        run: |
+          $v = (python -c "from backend.version import APP_VERSION; print(APP_VERSION)").Trim()
+          $nv = (python -c "from backend.version import APP_NUMERIC_VERSION; print(APP_NUMERIC_VERSION)").Trim()
+          "version=$v" >> $env:GITHUB_OUTPUT
+          "numeric=$nv" >> $env:GITHUB_OUTPUT
+
+      - name: Build Windows app & Portable ZIP
+        shell: pwsh
+        run: .\scripts\build_windows.ps1 -SkipInstaller
+
+      - name: Compile Inno Setup installer (.exe)
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc "/DMyAppVersion=${{ steps.ver.outputs.version }}" "/DMyAppNumericVersion=${{ steps.ver.outputs.numeric }}" installer\setup.iss
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: FM27-Intelligence-Windows-x64
+          path: installer/output/*
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            installer/output/*.exe
+            installer/output/*.zip
