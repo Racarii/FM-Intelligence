@@ -1428,9 +1428,9 @@ function renderSelectedSlot() {
   $("slotDetailBody").innerHTML = `
     ${!isEn() && bd.description ? `<div class="muted" style="margin-bottom:10px; font-size:12.5px;">${bd.description}</div>` : ""}
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-      ${cur ? `<div class="club-pill" style="border-color:var(--tm-blue);">${isEn() ? "Save XI:" : "Старт в сейве:"} <strong>${cur.name} (${cur.rating} · ${cur.gd >= 0 ? "+" : ""}${cur.gd} GD)</strong></div>` : ""}
+      ${cur ? `<div class="club-pill" style="border-color:var(--ui-blue);">${isEn() ? "Save XI:" : "Старт в сейве:"} <strong>${cur.name} (${cur.rating} · ${cur.gd >= 0 ? "+" : ""}${cur.gd} GD)</strong></div>` : ""}
       <div class="club-pill">${isEn() ? "Best XI (strict):" : "Best XI (тек. поз.):"} <strong>${best ? `${best.name} (${best.rating} · ${fmtFamRu(best.familiarity)})` : "-"}</strong></div>
-      ${showRetrainPill ? `<div class="club-pill" style="border-color:var(--tm-pink);">🎓 ${isEn() ? "Retrain:" : "Переучить:"} <strong>${bestR.name} (${fmtPosRu(bestR.retrain_from)} → ${fmtPosRu(bestR.retrain_to || xi.slot.ip_pos)}, ${bestR.rating})</strong></div>` : ""}
+      ${showRetrainPill ? `<div class="club-pill" style="border-color:var(--ui-pink);">🎓 ${isEn() ? "Retrain:" : "Переучить:"} <strong>${bestR.name} (${fmtPosRu(bestR.retrain_from)} → ${fmtPosRu(bestR.retrain_to || xi.slot.ip_pos)}, ${bestR.rating})</strong></div>` : ""}
     </div>
     <div class="attr-bars">${topHtml}</div>
     ${thrHtml}
@@ -1568,7 +1568,7 @@ function renderSquadTab() {
   const lc = state.analysis.league_compliance;
 
   const customKpiHtml = eff && eff.hasOverrides
-    ? `<div class="kpi" style="border-color:var(--tm-pink);">
+    ? `<div class="kpi" style="border-color:var(--ui-pink);">
          <div class="kpi-label" style="color:#f08cc4;">${isEn() ? `Your Lineup (swaps: ${eff.overrideCount})` : `Твой вариант (замен: ${eff.overrideCount})`}</div>
          <div class="kpi-val">${eff.effAvgRating.toFixed(1)} <span class="${eff.deltaGd >= 0 ? "delta-pos" : "delta-neg"}" style="font-size:13px;">(${eff.effTotalGd >= 0 ? "+" : ""}${eff.effTotalGd.toFixed(2)} GD · ${eff.deltaGd >= 0 ? "+" : ""}${eff.deltaGd.toFixed(2)})</span></div>
        </div>`

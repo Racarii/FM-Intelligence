@@ -12,17 +12,17 @@
   --border-hover: #4e536e;
   --text: #f0f2f8;
   --text-muted: #9399b2;
-  /* Exact sampled Termius 4-color accent palette: Blue, Orange, Green, Pink */
-  --tm-blue: #2091f6;
-  --tm-blue-hover: #389ff8;
-  --tm-blue-soft: rgba(32, 145, 246, 0.16);
-  --tm-orange: #e95420;
-  --tm-orange-soft: rgba(233, 84, 32, 0.16);
-  --tm-green: #21b568;
-  --tm-green-hover: #27c874;
-  --tm-green-soft: rgba(33, 181, 104, 0.16);
-  --tm-pink: #d2549a;
-  --tm-pink-soft: rgba(210, 84, 154, 0.17);
+  /* 4-color UI accent palette: Blue, Orange, Green, Pink */
+  --ui-blue: #2091f6;
+  --ui-blue-hover: #389ff8;
+  --ui-blue-soft: rgba(32, 145, 246, 0.16);
+  --ui-orange: #e95420;
+  --ui-orange-soft: rgba(233, 84, 32, 0.16);
+  --ui-green: #21b568;
+  --ui-green-hover: #27c874;
+  --ui-green-soft: rgba(33, 181, 104, 0.16);
+  --ui-pink: #d2549a;
+  --ui-pink-soft: rgba(210, 84, 154, 0.17);
   --accent: #2091f6;
   --accent-strong: #2091f6;
   --accent-hover: #389ff8;
@@ -2271,12 +2271,12 @@ tbody tr.clickable {
 }
 
 /* =========================================================================
-   TERMIUS DESKTOP APP UI THEME LAYER (Exact Base Slate-Graphite Palette)
+   DESKTOP APP UI THEME LAYER (Slate-Graphite Palette)
    Topbar: #141729 · Main: #1d2033 · Sidebar & Cards: #282b3d · Active: #3e4257
    (Player Card FM27 attributes & highlight colors intentionally preserved!)
    ========================================================================= */
 
-/* Neutral inline SVG icons matching Termius sidebar style */
+/* Neutral inline SVG icons for sidebar navigation */
 .ui-ic {
   display: inline-flex;
   align-items: center;
@@ -2293,10 +2293,10 @@ tbody tr.clickable {
   border-radius: 50%;
   flex-shrink: 0;
 }
-.status-dot-green { background: var(--tm-green); }
-.status-dot-amber { background: var(--tm-orange); }
+.status-dot-green { background: var(--ui-green); }
+.status-dot-amber { background: var(--ui-orange); }
 
-/* Custom sleek Termius scrollbars */
+/* Custom dark scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -2348,7 +2348,7 @@ tbody tr.clickable {
   height: 32px;
   padding: 0;
   border-radius: 8px;
-  background: var(--tm-orange);
+  background: var(--ui-orange);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -2422,7 +2422,7 @@ tbody tr.clickable {
   background: var(--bg-active);
   color: #ffffff;
   font-weight: 600;
-  border-color: var(--tm-blue);
+  border-color: var(--ui-blue);
   box-shadow: inset 0 0 0 1px rgba(32, 145, 246, 0.25);
   padding-bottom: 8px;
   margin-bottom: 0;
@@ -2446,7 +2446,7 @@ tbody tr.clickable {
 }
 
 .app-sidebar .tab-btn.active .tab-ic {
-  color: var(--tm-blue);
+  color: var(--ui-blue);
 }
 
 .tab-lbl {
@@ -2468,12 +2468,12 @@ tbody tr.clickable {
   font-size: 11px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  background: var(--tm-pink-soft);
+  background: var(--ui-pink-soft);
   color: #f08cc4;
 }
 
 .sidebar-badge-green {
-  background: var(--tm-green-soft);
+  background: var(--ui-green-soft);
   color: #46d68c;
 }
 
@@ -2493,7 +2493,7 @@ tbody tr.clickable {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--tm-green);
+  background: var(--ui-green);
 }
 
 .app-workspace {
@@ -2503,7 +2503,7 @@ tbody tr.clickable {
   flex-direction: column;
 }
 
-/* Termius Top Workspace Bar (#141729) */
+/* Top Workspace Bar (#141729) */
 .topbar {
   background: var(--bg-topbar);
   border-bottom: 1px solid #2b2f44;
@@ -2530,7 +2530,7 @@ tbody tr.clickable {
   margin: 0 auto;
 }
 
-/* Termius Controls: Inputs, Selects, Buttons */
+/* Form Controls: Inputs, Selects, Buttons */
 select,
 input[type="text"],
 input[type="number"] {
@@ -2553,7 +2553,7 @@ input[type="number"]:hover {
 
 select:focus,
 input:focus {
-  border-color: var(--tm-blue);
+  border-color: var(--ui-blue);
   background: #34384e;
   box-shadow: 0 0 0 2px rgba(32, 145, 246, 0.22);
 }
@@ -2577,28 +2577,28 @@ input:focus {
 }
 
 .btn-primary {
-  background: var(--tm-blue);
-  border-color: var(--tm-blue);
+  background: var(--ui-blue);
+  border-color: var(--ui-blue);
   color: #ffffff;
   font-weight: 600;
 }
 
 .btn-primary:hover {
-  background: var(--tm-blue-hover);
-  border-color: var(--tm-blue-hover);
+  background: var(--ui-blue-hover);
+  border-color: var(--ui-blue-hover);
   color: #ffffff;
 }
 
 .btn-green {
-  background: var(--tm-green);
-  border-color: var(--tm-green);
+  background: var(--ui-green);
+  border-color: var(--ui-green);
   color: #ffffff;
   font-weight: 600;
 }
 
 .btn-green:hover {
-  background: var(--tm-green-hover);
-  border-color: var(--tm-green-hover);
+  background: var(--ui-green-hover);
+  border-color: var(--ui-green-hover);
   color: #ffffff;
 }
 
@@ -2625,10 +2625,10 @@ input:focus {
 }
 
 .toggle-label input {
-  accent-color: var(--tm-blue);
+  accent-color: var(--ui-blue);
 }
 
-/* Termius Host-Card Panels & Surfaces (#25283a / #282b3d) */
+/* Card Panels & Surfaces (#25283a / #282b3d) */
 .panel {
   background: var(--bg-panel);
   border: 1px solid var(--border);
@@ -2662,7 +2662,7 @@ input:focus {
 }
 
 .notice {
-  background: var(--tm-blue-soft);
+  background: var(--ui-blue-soft);
   border: 1px solid rgba(32, 145, 246, 0.35);
   border-radius: 9px;
   color: #d7ecff;
@@ -2694,27 +2694,27 @@ input:focus {
 }
 
 .job-spot-card:hover {
-  border-color: var(--tm-blue);
+  border-color: var(--ui-blue);
   background: #2c3047;
 }
 
 .job-card:hover {
-  border-color: var(--tm-blue);
+  border-color: var(--ui-blue);
 }
 
 .job-card.vacant {
-  border-left: 3px solid var(--tm-green);
+  border-left: 3px solid var(--ui-green);
 }
 
 .job-card.hotseat {
-  border-left: 3px solid var(--tm-orange);
+  border-left: 3px solid var(--ui-orange);
 }
 
 .job-status-vacant {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--tm-green-soft);
+  background: var(--ui-green-soft);
   color: #46d68c;
   border-color: rgba(33, 181, 104, 0.36);
 }
@@ -2723,7 +2723,7 @@ input:focus {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--tm-orange-soft);
+  background: var(--ui-orange-soft);
   color: #ff8c61;
   border-color: rgba(233, 84, 32, 0.38);
 }
@@ -2784,8 +2784,8 @@ input:focus {
 }
 
 .job-star-chip:hover {
-  border-color: var(--tm-blue);
-  background: var(--tm-blue-soft);
+  border-color: var(--ui-blue);
+  background: var(--ui-blue-soft);
 }
 
 .job-subtabs {
@@ -2807,22 +2807,22 @@ input:focus {
 
 .job-subtab-btn.active {
   background: var(--bg-active);
-  border-color: var(--tm-blue);
+  border-color: var(--ui-blue);
   color: #ffffff;
   box-shadow: inset 0 0 0 1px rgba(32, 145, 246, 0.25);
 }
 
 .job-subtab-btn.active .job-subtab-cnt {
-  background: var(--tm-blue-soft);
+  background: var(--ui-blue-soft);
   border-color: rgba(32, 145, 246, 0.45);
   color: #82c4ff;
 }
 
 .job-card-flash {
-  box-shadow: 0 0 0 2px var(--tm-blue), 0 0 18px rgba(32, 145, 246, 0.32);
+  box-shadow: 0 0 0 2px var(--ui-blue), 0 0 18px rgba(32, 145, 246, 0.32);
 }
 
-/* Termius Data Tables */
+/* Data Tables */
 table {
   font-variant-numeric: tabular-nums;
 }
@@ -2844,7 +2844,7 @@ tbody tr:hover {
   background: #303449;
 }
 
-/* Tags & Badges harmonized to Termius 4-color accents (Blue, Green, Orange, Pink) */
+/* Tags & Badges harmonized to 4-color UI accents (Blue, Green, Orange, Pink) */
 .tag {
   display: inline-flex;
   align-items: center;
@@ -2855,28 +2855,28 @@ tbody tr:hover {
 }
 
 .tag-pro {
-  background: var(--tm-green-soft);
+  background: var(--ui-green-soft);
   color: #46d68c;
 }
 
 .tag-info {
-  background: var(--tm-blue-soft);
+  background: var(--ui-blue-soft);
   color: #6bb8ff;
 }
 
 .tag-warn {
-  background: var(--tm-orange-soft);
+  background: var(--ui-orange-soft);
   color: #ff8c61;
 }
 
 .tag-deal {
-  background: var(--tm-pink-soft);
+  background: var(--ui-pink-soft);
   color: #f08cc4;
 }
 
 .slot-chip.active {
-  background: var(--tm-blue-soft);
-  border-color: var(--tm-blue);
+  background: var(--ui-blue-soft);
+  border-color: var(--ui-blue);
 }
 
 .pitch-node {
@@ -2885,7 +2885,7 @@ tbody tr:hover {
 }
 
 .pitch-node.selected {
-  border-color: var(--tm-blue);
+  border-color: var(--ui-blue);
   box-shadow: 0 0 0 2px rgba(32, 145, 246, 0.35);
 }
 
@@ -2962,15 +2962,15 @@ tbody tr:hover {
 }
 
 .pitch-swap-btn:hover {
-  background: var(--tm-blue);
-  border-color: var(--tm-blue);
+  background: var(--ui-blue);
+  border-color: var(--ui-blue);
   color: #ffffff;
   transform: scale(1.12);
 }
 
 .pitch-node.swapped .pitch-swap-btn {
-  background: var(--tm-pink);
-  border-color: var(--tm-pink);
+  background: var(--ui-pink);
+  border-color: var(--ui-pink);
   color: #ffffff;
 }
 
@@ -2988,7 +2988,7 @@ tbody tr:hover {
   inset: 10px;
   z-index: 25;
   background: rgba(31, 34, 52, 0.98);
-  border: 1.5px solid var(--tm-blue);
+  border: 1.5px solid var(--ui-blue);
   border-radius: 10px;
   box-shadow: 0 16px 40px rgba(6, 8, 18, 0.78);
   display: flex;
@@ -3036,12 +3036,12 @@ tbody tr:hover {
 
 .swap-cand-row:hover {
   background: #353952;
-  border-color: var(--tm-blue);
+  border-color: var(--ui-blue);
 }
 
 .swap-cand-row.current {
   background: rgba(32, 145, 246, 0.14);
-  border-color: var(--tm-blue);
+  border-color: var(--ui-blue);
 }
 
 .swap-cand-main {
@@ -3087,7 +3087,7 @@ tbody tr:hover {
 }
 
 .lang-btn.active {
-  background: var(--tm-blue);
+  background: var(--ui-blue);
   color: #ffffff;
 }
 
@@ -3162,7 +3162,7 @@ tbody tr:hover {
   }
 }
 
-/* Modal Outer Chrome in Termius style (Player Card attribute colors untouched!) */
+/* Modal Outer Chrome (Player Card attribute colors untouched!) */
 .modal-backdrop {
   background: rgba(12, 14, 24, 0.78);
   backdrop-filter: blur(4px);
@@ -3195,8 +3195,8 @@ tbody tr:hover {
 }
 
 .modal-tab-btn.active {
-  background: var(--tm-blue);
-  border-color: var(--tm-blue);
+  background: var(--ui-blue);
+  border-color: var(--ui-blue);
   color: #ffffff;
   font-weight: 600;
 }
@@ -3208,14 +3208,14 @@ tbody tr:hover {
 }
 
 .tactic-pill-btn.active {
-  background: var(--tm-blue-soft);
-  border-color: var(--tm-blue);
+  background: var(--ui-blue-soft);
+  border-color: var(--ui-blue);
   color: #ffffff;
 }
 
 .role-item.active {
-  background: var(--tm-blue-soft);
-  border-color: var(--tm-blue);
+  background: var(--ui-blue-soft);
+  border-color: var(--ui-blue);
 }
 
 .career-section {
@@ -3229,7 +3229,7 @@ tbody tr:hover {
 }
 
 .career-table tr.career-current td:first-child {
-  border-left-color: var(--tm-blue);
+  border-left-color: var(--ui-blue);
 }
 
 .peak-toggle {
@@ -3239,24 +3239,24 @@ tbody tr:hover {
 }
 
 .peak-toggle:hover {
-  border-color: var(--tm-blue);
-  background: var(--tm-blue-soft);
+  border-color: var(--ui-blue);
+  background: var(--ui-blue-soft);
 }
 
 .peak-toggle.active {
-  border-color: var(--tm-green);
-  background: var(--tm-green-soft);
+  border-color: var(--ui-green);
+  background: var(--ui-green-soft);
   color: #8df0bc;
 }
 
 .peak-toggle input {
-  accent-color: var(--tm-green);
+  accent-color: var(--ui-green);
 }
 
 code {
   font-family: var(--font-mono);
   font-size: 0.92em;
-  background: var(--tm-pink-soft);
+  background: var(--ui-pink-soft);
   padding: 1px 5px;
   border-radius: 4px;
   color: #f08cc4;
@@ -3268,7 +3268,7 @@ code {
 }
 
 .rec-group-card.rec-group-focused {
-  border-color: var(--tm-blue);
+  border-color: var(--ui-blue);
   box-shadow: 0 0 0 1px rgba(32, 145, 246, 0.25);
 }
 
@@ -3303,7 +3303,7 @@ code {
 }
 
 .help-source-card:hover {
-  border-color: var(--tm-blue);
+  border-color: var(--ui-blue);
   background: #2b2f45;
   transform: translateY(-1px);
 }
@@ -3314,25 +3314,25 @@ code {
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--tm-blue-soft);
+  background: var(--ui-blue-soft);
   color: #6bb8ff;
   border: 1px solid rgba(32, 145, 246, 0.35);
 }
 
 .help-source-badge-yt {
-  background: var(--tm-orange-soft);
+  background: var(--ui-orange-soft);
   color: #fb9874;
   border-color: rgba(233, 84, 32, 0.4);
 }
 
 .help-source-badge-gh {
-  background: var(--tm-green-soft);
+  background: var(--ui-green-soft);
   color: #6fe3a5;
   border-color: rgba(33, 181, 104, 0.4);
 }
 
 .help-source-badge-rd {
-  background: var(--tm-pink-soft);
+  background: var(--ui-pink-soft);
   color: #f08cc4;
   border-color: rgba(210, 84, 154, 0.4);
 }

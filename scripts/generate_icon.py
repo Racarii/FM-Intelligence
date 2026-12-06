@@ -54,12 +54,12 @@ def _render_icon_rgba(size: int) -> bytes:
                     dy = max(abs(v - 0.5) - (0.48 - rad), 0.0)
                     dist_box = math.hypot(dx, dy) - rad
                     if dist_box <= 0.0:
-                        # Termius deep blue-indigo rounded badge
+                        # Deep blue-indigo rounded badge
                         t = max(0.0, min(1.0, (u * 0.45 + v * 0.55)))
                         br = int(20 + t * 18)
                         bg = int(26 + t * 24)
                         bb = int(52 + t * 40)
-                        # Outer Termius blue border ring
+                        # Outer blue border ring
                         if dist_box > -0.045:
                             br, bg, bb = 32, 145, 246
                         # Shield silhouette (matches sidebar SVG)
@@ -73,7 +73,7 @@ def _render_icon_rgba(size: int) -> bytes:
                                 br, bg, bb = 58, 170, 255
                             else:
                                 br, bg, bb = 26, 72, 134
-                        # Center tactical circle + green dot (Termius green #21b568)
+                        # Center tactical circle + green dot (#21b568)
                         d_center = math.hypot(u - 0.5, v - 0.49)
                         if 0.095 <= d_center <= 0.145:
                             br, bg, bb = 240, 246, 255
